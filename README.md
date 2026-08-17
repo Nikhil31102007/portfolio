@@ -1,44 +1,66 @@
-# Portfolio
+# nikhil.dev — Personal Portfolio
 
-Personal fullstack portfolio site — a public-facing website to showcase projects, writing, and contact info, plus an admin dashboard for managing content.
+A minimalist, terminal-aesthetic developer portfolio for **Nikhil Mishra**, showcasing projects, skills, academics, and experience.
 
-**Status:** Planning phase. No code yet — see [`docs/`](./docs) for specs.
+**Live:** [nikhil.dev](https://nikhil.dev)
 
-## Stack
+---
 
-- **Frontend:** Next.js (App Router) + TypeScript + Tailwind CSS
-- **Backend:** Node.js + Express + TypeScript (REST API)
-- **Database:** PostgreSQL + Prisma ORM
-- **Auth:** JWT (admin only)
-- **Hosting:** Self Hosted
+## About
 
-## Repo layout (planned)
+- **Developer:** Nikhil Mishra
+- **Role:** Full-Stack Developer | AI & Backend Enthusiast
+- **Education:** B.Tech in Computer Science & Engineering, Indian Institute of Information Technology Una (2025–2029)
+- **LeetCode:** 150+ Data Structures & Algorithms problems solved
 
+---
+
+## Tech Stack
+
+- **Framework:** Next.js (App Router) + TypeScript
+- **Styling:** Tailwind CSS + CSS Variables (Dark & Light Theme)
+- **Contact:** EmailJS (`@emailjs/browser`)
+- **Fonts:** Geist Sans + JetBrains Mono
+
+---
+
+## Setup & Running Locally
+
+```bash
+# Install dependencies
+pnpm install
+# or: npm install
+
+# Start development server
+pnpm dev
+# or: npm run dev
 ```
-portfolio/
-├── apps/
-│   ├── web/        # Next.js frontend
-│   └── api/        # Express backend
-├── packages/
-│   ├── db/         # Prisma schema + migrations + client
-│   ├── shared/     # Shared types, zod schemas
-│   └── ui/         # Shared UI components (optional)
-├── docs/           # All project documentation
-└── .github/        # PR/issue templates, workflows
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## Configuration
+
+### 1. Profile Picture
+Drop your image into `public/profile.png` (replacing the placeholder). The site automatically renders it with modern styling in the hero section.
+
+### 2. EmailJS Setup (Optional)
+To receive emails directly through the contact form:
+1. Register at [emailjs.com](https://www.emailjs.com/)
+2. Create an Email Service and Template with variables: `from_name`, `from_email`, `message`, `to_name`
+3. Add your keys to an `.env.local` file or update `components/organisms/Contact/index.tsx`:
+
+```env
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
 ```
 
-Monorepo via pnpm workspaces + Turborepo.
+*(If EmailJS keys are not provided, the contact form seamlessly defaults to standard direct mailto dispatch).*
 
-## Where to start
-
-1. Read [`docs/00-PROCESS.md`](./docs/00-PROCESS.md) — the project methodology (documentation → design → implementation).
-2. Then [`docs/01-PRD.md`](./docs/01-PRD.md) — what we're building and why.
-3. Then [`docs/08-ROADMAP.md`](./docs/08-ROADMAP.md) — phased milestones.
-
-## Local setup
-
-> Will be filled in once code exists. See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the contribution workflow.
+---
 
 ## License
 
-MIT (placeholder).
+MIT © Nikhil Mishra
