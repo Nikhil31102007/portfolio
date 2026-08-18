@@ -2,14 +2,14 @@
 
 A minimalist, terminal-aesthetic developer portfolio for **Nikhil Mishra**, showcasing projects, skills, academics, and experience.
 
-**Live:** [nikhil.dev](https://nikhil.dev)
+**Live:** [nikhil.dev](https://nik.dev)
 
 ---
 
 ## About
 
 - **Developer:** Nikhil Mishra
-- **Role:** Full-Stack Developer | AI & Backend Enthusiast
+- **Role:** Full-Stack Developer | Backend Engineer
 - **Education:** B.Tech in Computer Science & Engineering, Indian Institute of Information Technology Una (2025–2029)
 - **LeetCode:** 150+ Data Structures & Algorithms problems solved
 

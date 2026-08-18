@@ -12,7 +12,7 @@ import HamburgerButton from './HamburgerButton'
 import MobileNavDrawer from './MobileNavDrawer'
 
 const baseLink =
-  "py-2 px-[14px] font-[family-name:var(--font-mono)] text-[13px] rounded-[6px] transition-[color,background] duration-150 hover:text-[var(--text-bright)] hover:bg-[var(--surface-2)] before:content-['~/'] before:opacity-40 before:mr-px"
+  "cursor-target py-2 px-[14px] font-[family-name:var(--font-mono)] text-[13px] rounded-[6px] transition-[color,background] duration-150 hover:text-[var(--text-bright)] hover:bg-[var(--surface-2)] before:content-['~/'] before:opacity-40 before:mr-px"
 const dimLink = `${baseLink} text-[var(--text-dim)]`
 const activeLink = `${baseLink} text-[var(--accent)]`
 

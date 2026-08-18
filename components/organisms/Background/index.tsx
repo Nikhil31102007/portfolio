@@ -1,17 +1,20 @@
 'use client'
 
 import './style.css'
-import useMouseBackgroundEffect from '@/hooks/useMouseBackgroundEffect'
+import Cubes from '@/components/organisms/Cubes'
 
 const Background = () => {
-  useMouseBackgroundEffect()
-
   return (
     <>
-      <div className="bg-layer bg-grid" />
-      <div className="bg-layer bg-dots-base" />
-      <div className="bg-layer bg-dots-torch" />
-      <div className="bg-layer bg-vignette" />
+      <Cubes
+        gridCols={18}
+        gridRows={11}
+        cellGap={18}
+        maxAngle={50}
+        radius={3.2}
+        rippleSpeed={2.2}
+      />
+      <div className="bg-layer bg-vignette pointer-events-none" />
     </>
   )
 }

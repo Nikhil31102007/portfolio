@@ -3,10 +3,10 @@ import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react
 const fieldCls = 'mb-[18px]'
 
 const labelCls =
-  'block font-[family-name:var(--font-mono)] text-[11px] tracking-[0.06em] text-[var(--text-dim)] mb-1.5'
+  'block font-[family-name:var(--font-mono)] text-[11.5px] tracking-[0.06em] text-[var(--text)] font-semibold mb-1.5'
 
 const inputCls =
-  'w-full bg-[var(--bg)] border border-[var(--border-strong)] rounded-lg py-[11px] px-[14px] font-[family-name:var(--font-sans)] text-[14px] text-[var(--text-bright)] transition-[border-color] duration-150 focus:outline-none focus:border-[var(--accent)]'
+  'cursor-target w-full bg-[var(--surface-2)] border border-[var(--border-strong)] rounded-lg py-[11px] px-[14px] font-[family-name:var(--font-mono)] text-[13.5px] text-[var(--text-bright)] placeholder:text-[var(--text-dim)] placeholder:opacity-60 transition-[border-color,box-shadow] duration-150 focus:outline-none focus:border-[var(--accent)] focus:shadow-[0_0_12px_-2px_var(--accent-glow)]'
 
 interface LabelProps extends ComponentPropsWithoutRef<'label'> {
   required?: boolean
@@ -62,6 +62,7 @@ const Text = forwardRef<HTMLInputElement, TextProps>(
           {left}
           <input
             ref={ref}
+            suppressHydrationWarning
             className={`flex-1 min-w-0 font-[family-name:var(--font-mono)] ${inputVariants[variant]} text-[var(--text-bright)] bg-transparent border-none outline-none placeholder:text-[var(--text-faint)] ${className}`}
             {...props}
           />
@@ -70,13 +71,13 @@ const Text = forwardRef<HTMLInputElement, TextProps>(
       )
     }
 
-    return <input ref={ref} className={`${inputCls} ${className}`} {...props} />
+    return <input ref={ref} suppressHydrationWarning className={`${inputCls} ${className}`} {...props} />
   },
 )
 Text.displayName = 'Input.Text'
 
 const Textarea = ({ className = '', ...props }: ComponentPropsWithoutRef<'textarea'>) => (
-  <textarea className={`${inputCls} resize-y min-h-[110px] ${className}`} {...props} />
+  <textarea suppressHydrationWarning className={`${inputCls} resize-y min-h-[110px] ${className}`} {...props} />
 )
 
 const Input = { Field, Label, Text, Textarea }

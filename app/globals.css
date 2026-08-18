@@ -1,17 +1,29 @@
 @import './reset.css' layer(reset);
 @import 'tailwindcss';
 
+/* Hide Next.js Dev Tools - various selectors */
+[aria-label*="Dev Tools"],
+[aria-label*="Next.js"],
+[title*="Dev Tools"],
+[title*="Next.js"],
+[data-testid*="dev"],
+button[aria-label*="Open"],
+[class*="dev-tools"],
+[class*="next-dev"] {
+  display: none !important;
+}
+
 /* ==== tokens ==== */
 :root {
   --bg: #0a0a0a;
-  --surface: #111111;
-  --surface-2: #161616;
-  --border: hsl(0, 0%, 18%);
-  --border-strong: #2a2a2a;
-  --text: #e5e5e5;
+  --surface: #121214;
+  --surface-2: #1a1a1e;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text: #f0f0f2;
   --text-bright: #ffffff;
-  --text-dim: #7a7a7a;
-  --text-faint: #4a4a4a;
+  --text-dim: #a1a1aa;
+  --text-faint: #71717a;
   --accent: #00ff88;
   --on-accent: #001a0e;
   --accent-dim: rgba(0, 255, 136, 0.15);
@@ -19,7 +31,7 @@
   --dot-base: rgba(255, 255, 255, 0.08);
   --dot-bright: #00ff88;
   --grid-line: rgba(255, 255, 255, 0.025);
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, 'SF Mono', Menlo, monospace;
   --font-sans: var(--font-geist-sans), 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --torch-radius: 220px;
@@ -28,25 +40,30 @@
 }
 
 [data-theme='light'] {
-  --bg: #fafaf7;
-  --surface: #ffffff;
-  --surface-2: #f4f4f0;
-  --border: #e5e3dd;
-  --border-strong: #d4d2cc;
-  --text: #1a1a1a;
-  --text-bright: #000000;
-  --text-dim: #6b6b6b;
-  --text-faint: #b5b5b5;
-  --accent: #00a85a;
-  --on-accent: #001a0e;
-  --accent-dim: rgba(0, 168, 90, 0.12);
-  --accent-glow: rgba(0, 168, 90, 0.3);
-  --dot-base: rgba(0, 0, 0, 0.13);
-  --dot-bright: #00a85a;
-  --grid-line: rgba(0, 0, 0, 0.04);
+  --bg: #f8f6f0;
+  --surface: #ede8dc;
+  --surface-2: #e2dccf;
+  --border: #cfc7b6;
+  --border-strong: #a89e89;
+  --text: #1a1916;
+  --text-bright: #0d0c0b;
+  --text-dim: #4a453b;
+  --text-faint: #6e6758;
+  --accent: #008a45;
+  --on-accent: #f8f6f0;
+  --accent-dim: rgba(0, 138, 69, 0.15);
+  --accent-glow: rgba(0, 138, 69, 0.3);
+  --dot-base: rgba(70, 60, 45, 0.15);
+  --dot-bright: #008a45;
+  --grid-line: rgba(70, 60, 45, 0.06);
 }
 
-/* ==== reset ==== */
+/* ==== reset & theme transition ==== */
+html,
+body {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -61,6 +78,18 @@ body {
 
 a {
   text-decoration: none;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+#skills,
+#projects,
+#education,
+#highlights,
+#contact {
+  scroll-margin-top: 5.5rem;
 }
 
 ::selection {
